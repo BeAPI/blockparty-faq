@@ -38,7 +38,7 @@ class FAQ_Schema {
 	public function is_needed(): bool {
 		$generator = $this->get_generator();
 
-		if ( ! $generator->has_faq_blocks() ) {
+		if ( null === $generator || ! $generator->has_faq_blocks() ) {
 			return false;
 		}
 
@@ -58,23 +58,38 @@ class FAQ_Schema {
 	 * @return array<int, array<string, mixed>> Schema graph pieces.
 	 */
 	public function generate(): array {
-		return $this->get_generator()->generate_questions();
+		$generator = $this->get_generator();
+
+		if ( null === $generator ) {
+			return [];
+		}
+
+		return $generator->generate_questions();
 	}
 
 	/**
 	 * Get or create the FAQ schema generator from Yoast context.
 	 *
-	 * @return FAQ_Schema_Generator
+	 * Yoast may provide no canonical (e.g. on some attachment requests): question
+	 * fragment identifiers cannot be built then, so no FAQ schema is generated.
+	 *
+	 * @return FAQ_Schema_Generator|null
 	 */
-	private function get_generator(): FAQ_Schema_Generator {
+	private function get_generator(): ?FAQ_Schema_Generator {
 		if ( null !== $this->generator ) {
 			return $this->generator;
+		}
+
+		$canonical = $this->context->canonical;
+
+		if ( ! \is_string( $canonical ) || '' === $canonical ) {
+			return null;
 		}
 
 		$faq_blocks = $this->context->blocks['blockparty/faq'] ?? [];
 
 		$this->generator = new FAQ_Schema_Generator(
-			$this->context->canonical,
+			$canonical,
 			$faq_blocks
 		);
 
