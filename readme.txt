@@ -57,6 +57,9 @@ Yes. The front-end accordion uses `@beapi/be-a11y` with proper ARIA attributes (
 
 == Changelog ==
 
+= Unreleased =
+* Fixed a fatal TypeError in the Yoast SEO integration when Yoast provides no canonical URL (e.g. on some attachment pages): no FAQ schema is generated then, as with Rank Math and SEOPress.
+
 = 2.1.2 - 2026-09-22 =
 * Fixed FAQ question attribute sync with Polylang Autopoly to prevent block validation errors after translation.
 
