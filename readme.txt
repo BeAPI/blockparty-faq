@@ -4,7 +4,7 @@ Tags:              block, faq, accordion, gutenberg, schema, seo, accessibility
 Requires at least: 6.2
 Tested up to:      6.8
 Requires PHP:      8.1
-Stable tag:        2.1.2
+Stable tag:        2.1.3
 License:           GPL-2.0-or-later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,6 +56,9 @@ Yes. All FAQ blocks on a page are aggregated into a single FAQPage schema entry.
 Yes. The front-end accordion uses `@beapi/be-a11y` with proper ARIA attributes (`aria-expanded`, `role="region"`) and keyboard support.
 
 == Changelog ==
+
+= 2.1.3 - 2026-12-08 =
+* Fixed a fatal TypeError in the Yoast SEO integration when Yoast provides no canonical URL (e.g. on some attachment pages): no FAQ schema is generated then, as with Rank Math and SEOPress.
 
 = 2.1.2 - 2026-09-22 =
 * Fixed FAQ question attribute sync with Polylang Autopoly to prevent block validation errors after translation.
@@ -111,6 +114,9 @@ Yes. The front-end accordion uses `@beapi/be-a11y` with proper ARIA attributes (
 * Initial release with accessible accordion and Yoast SEO FAQPage structured data.
 
 == Upgrade Notice ==
+
+= 2.1.3 =
+Fixes a fatal error with Yoast SEO on pages without a canonical URL.
 
 = 2.1.2 =
 Fixes Polylang Autopoly sync for the FAQ question attribute.
